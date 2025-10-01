@@ -5,16 +5,16 @@ import(
     "net/http"
     "io/ioutil"
     "bytes"
-    "../shared"
+    "nessie-golang-sdk/lib/shared"
 )
 
-const baseUrl = "http://api.reimaginebanking.com/customers"
+const baseUrl = "http://api.nessieisreal.com/customers"
 var apiKey = shared.ApiKey
 
 //GET: Returns the customer that the account belongs to
 func GetCustomerOfAccount(accountId string) string {
 
-    var url = "http://api.reimaginebanking.com/accounts/" + accountId + "/customer?key=" + apiKey
+    var url = "http://api.nessieisreal.com/accounts/" + accountId + "/customer?key=" + apiKey
 
     req, err := http.NewRequest("GET", url, nil)
 

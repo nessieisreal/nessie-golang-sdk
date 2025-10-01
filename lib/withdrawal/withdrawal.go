@@ -7,16 +7,16 @@ import(
     "bytes"
     "math"
     "strconv"
-    "../shared"
+    "nessie-golang-sdk/lib/shared"
 )
 
-const baseUrl = "http://api.reimaginebanking.com/"
+const baseUrl = "http://api.nessieisreal.com/"
 var apiKey = shared.ApiKey
 
 //GET: Returns the withdrawals that you are involved in
 func GetWithdrawalsByAccount(accountId string) string {
 
-    var url = "http://api.reimaginebanking.com/accounts/" + accountId + "/withdrawals?key=" + apiKey
+    var url = "http://api.nessieisreal.com/accounts/" + accountId + "/withdrawals?key=" + apiKey
 
     req, err := http.NewRequest("GET", url, nil)
 
@@ -36,7 +36,7 @@ func GetWithdrawalsByAccount(accountId string) string {
 
 func GetWithdrawalById(withdrawalId string) string {
 
-     var url = "http://api.reimaginebanking.com/withdrawals/" + withdrawalId + "?key=" + apiKey
+     var url = "http://api.nessieisreal.com/withdrawals/" + withdrawalId + "?key=" + apiKey
 
     req, err := http.NewRequest("GET", url, nil)
 

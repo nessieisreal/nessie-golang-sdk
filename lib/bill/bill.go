@@ -7,10 +7,10 @@ import(
     "bytes"
     "io/ioutil"
     "strconv"
-    "../shared"
+    "nessie-golang-sdk/lib/shared"
 )
 
-const baseUrl = "http://api.reimaginebanking.com/"
+const baseUrl = "http://api.nessieisreal.com/"
 var apiKey = shared.ApiKey
 const blankNumber = math.SmallestNonzeroFloat64
 
