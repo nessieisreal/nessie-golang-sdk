@@ -6,29 +6,39 @@ import(
     "bytes"
     "io/ioutil"
     "strconv"
-    "../shared"
+    "nessie-golang-sdk/lib/shared"
 )
 
-const baseUrl = "http://api.reimaginebanking.com/"
+const baseUrl = "http://api.nessieisreal.com/"
 var apiKey = shared.ApiKey
 
 //GET: Returns the accounts that have been assigned to you
 func GetAllAccounts() string {
-
-    url := "http://api.reimaginebanking.com/accounts?key=" + apiKey
+    url := "http://api.nessieisreal.com/accounts?key=" + apiKey
 
     req, err := http.NewRequest("GET", url, nil)
+    if err != nil {
+        fmt.Println("Request error:", err)
+        return ""
+    }
 
     client := &http.Client{}
     resp, err := client.Do(req)
     if err != nil {
-        panic(err)
+        fmt.Println("HTTP error:", err)
+        return ""
     }
     defer resp.Body.Close()
 
-    body, _ := ioutil.ReadAll(resp.Body)
+    fmt.Println("Status Code:", resp.StatusCode)
+
+    body, err := ioutil.ReadAll(resp.Body)
+    if err != nil {
+        fmt.Println("Read error:", err)
+        return ""
+    }
     var response = string(body)
-    //fmt.Println("Response Body:", response)
+    fmt.Println("Response Body:", response)
     return response
 }
 

@@ -8,10 +8,10 @@ import(
     "strconv"
     "bytes"
     "strings"
-    "../shared"
+    "nessie-golang-sdk/lib/shared"
 )
 
-const baseUrl = "http://api.reimaginebanking.com/merchants"
+const baseUrl = "http://api.nessieisreal.com/merchants"
 var apiKey = shared.ApiKey
 const blankNumber = math.SmallestNonzeroFloat64
 
@@ -85,47 +85,43 @@ func CreateMerchant(merchantName string, categories []string, street_number stri
         fmt.Println("Zip code field needs to be numeric and have a length of 5")
     }
 
-    formattedCategories := make([]string, len(categories))
-
+    // FIX: Properly build formattedCategories without out-of-bounds errors
+    formattedCategories := make([]string, 0, len(categories))
     for _, category := range categories {
-        formattedCategories = append(formattedCategories, `"`+ category +`"`)
+        formattedCategories = append(formattedCategories, `"`+category+`"`)
     }
 
-    formattedCategories = append(formattedCategories[:0], formattedCategories[2:]...)
-
-    categoriesString := "["
-    categoriesString = categoriesString + strings.Join(formattedCategories, ",") + "]"
+    // No need to slice off elements; just join as is
+    categoriesString := "[" + strings.Join(formattedCategories, ",") + "]"
 
     url := baseUrl + "?key=" + apiKey
 
     fmt.Println("URL:>", url)
 
-    var latString = strconv.FormatFloat(lat,'f',4,64)
-    var lngString = strconv.FormatFloat(lng,'f',4,64)
+    var latString = strconv.FormatFloat(lat, 'f', 4, 64)
+    var lngString = strconv.FormatFloat(lng, 'f', 4, 64)
 
     var geocode = `{"lat": ` + latString + `, "lng": ` + lngString + `}`
     var address = `{"street_number": "` + street_number + `", "street_name":"` + street_name + `", "city": "` + city + `", "state":"` + state + `", "zip":"` + zip + `"}`
 
     if lat == blankNumber || lng == blankNumber {
-    	geocode = ""
+        geocode = ""
     }
 
     var payloadStr = `{"name":"` + merchantName + `"`
 
     payloadStr = payloadStr + `, "category":` + categoriesString
 
-    if len(street_number) > 0{
-    	payloadStr = payloadStr + `,"address":` + address
+    if len(street_number) > 0 {
+        payloadStr = payloadStr + `,"address":` + address
     }
-    
-    if len(geocode) > 0{
-    	payloadStr = payloadStr + `, "geocode": ` + geocode
-    } 
-    
+
+    if len(geocode) > 0 {
+        payloadStr = payloadStr + `, "geocode": ` + geocode
+    }
+
     payloadStr = payloadStr + `}`
 
-    // fmt.Println("geocode payload:", string(geocode))
-    // fmt.Println("address payload:", string(address))
     fmt.Println("categories: ", categories)
     fmt.Println("formattedCategories: ", formattedCategories)
     fmt.Println("JSONcategories:", categoriesString)
@@ -145,7 +141,6 @@ func CreateMerchant(merchantName string, categories []string, street_number stri
     body, _ := ioutil.ReadAll(resp.Body)
     fmt.Println("Response Status:", resp.Status)
     var response = string(body)
-    //fmt.Println("Response Body:", response)
     return response
 }
 
@@ -168,43 +163,41 @@ func UpdateMerchant(merchantId string, merchantName string, categories []string,
         fmt.Println("Zip code field needs to be numeric and have a length of 5")
     }
 
-    formattedCategories := make([]string, len(categories))
-
+    // FIX: Properly build formattedCategories without out-of-bounds errors
+    formattedCategories := make([]string, 0, len(categories))
     for _, category := range categories {
-        formattedCategories = append(formattedCategories, `"`+ category +`"`)
+        formattedCategories = append(formattedCategories, `"`+category+`"`)
     }
 
-    formattedCategories = append(formattedCategories[:0], formattedCategories[2:]...)
-
-    categoriesString := "["
-    categoriesString = categoriesString + strings.Join(formattedCategories, ",") + "]"
+    // No need to slice off elements; just join as is
+    categoriesString := "[" + strings.Join(formattedCategories, ",") + "]"
 
     fmt.Println("URL:>", url)
 
-    var latString = strconv.FormatFloat(lat,'f',4,64)
-    var lngString = strconv.FormatFloat(lng,'f',4,64)
+    var latString = strconv.FormatFloat(lat, 'f', 4, 64)
+    var lngString = strconv.FormatFloat(lng, 'f', 4, 64)
 
     var geocode = `{"lat": ` + latString + `, "lng": ` + lngString + `}`
     var address = `{"street_number": "` + street_number + `", "street_name":"` + street_name + `", "city": "` + city + `", "state":"` + state + `", "zip":"` + zip + `"}`
 
     if lat == blankNumber || lng == blankNumber {
-    	geocode = ""
+        geocode = ""
     }
 
     var payloadStr = `{"name":"` + merchantName + `"`
 
     payloadStr = payloadStr + `, "category":` + categoriesString
 
-    if len(street_number) > 0{
-    	payloadStr = payloadStr + `,"address":` + address
+    if len(street_number) > 0 {
+        payloadStr = payloadStr + `,"address":` + address
     }
-    
-    if len(geocode) > 0{
-    	payloadStr = payloadStr + `, "geocode": ` + geocode
-    } 
-    
+
+    if len(geocode) > 0 {
+        payloadStr = payloadStr + `, "geocode": ` + geocode
+    }
+
     payloadStr = payloadStr + `}`
-    
+
     fmt.Println("geocode payload:", string(geocode))
     fmt.Println("address payload:", string(address))
     fmt.Println("payload:", string(payloadStr))
@@ -223,6 +216,5 @@ func UpdateMerchant(merchantId string, merchantName string, categories []string,
     body, _ := ioutil.ReadAll(resp.Body)
     fmt.Println("Response Status:", resp.Status)
     var response = string(body)
-    //fmt.Println("Response Body:", response)
     return response
 }

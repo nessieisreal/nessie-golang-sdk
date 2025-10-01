@@ -5,10 +5,10 @@ import(
     "net/http"
     "io/ioutil"
     "strconv"
-    "../shared"
+    "nessie-golang-sdk/lib/shared"
 )
 
-const baseUrl = "http://api.reimaginebanking.com/atms"
+const baseUrl = "http://api.nessieisreal.com/atms"
 var apiKey = shared.ApiKey
 
 //GET: Returns all of the Capital One ATMs in the speified search area (Pages not implemented yet)

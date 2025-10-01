@@ -4,10 +4,10 @@ import(
     "fmt"
     "net/http"
     "io/ioutil"
-    "../shared"
+    "nessie-golang-sdk/lib/shared"
 )
 
-const baseUrl = "http://api.reimaginebanking.com/branches/"
+const baseUrl = "http://api.nessieisreal.com/branches/"
 var apiKey = shared.ApiKey
 
 //GET: Returns all of the Capital One branches.
